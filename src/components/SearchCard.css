@@ -102,9 +102,10 @@
   animation: slideDown 0.3s ease;
   margin-top: 8px;
   margin-bottom: 8px;
-  max-height: calc(100vh - 300px);
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  overflow: hidden;
 }
 
 @keyframes slideDown {
@@ -120,20 +121,37 @@
 
 .date-time-header {
   background: linear-gradient(135deg, #f0f7ff 0%, #e8f4fd 100%);
-  padding: 16px;
-  border-radius: 12px;
-  margin-bottom: 12px;
-  border: 1px solid #e0eef9;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e0eef9;
 }
 
 .date-time-title {
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
   color: #333;
-  margin: 0 0 10px 0;
+  margin: 0 0 8px 0;
 }
 
 .selected-date-time {
+  font-size: 13px;
+  color: #4a90e2;
+  font-weight: 600;
+  padding: 8px 12px;
+  background: white;
+  border-radius: 8px;
+  border: 2px solid #4a90e2;
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.selected-date-display {
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.selected-date-time-display {
   font-size: 14px;
   color: #4a90e2;
   font-weight: 600;
@@ -145,6 +163,236 @@
   width: 100%;
   text-align: center;
   box-sizing: border-box;
+}
+
+/* Date/Time Modal Popup */
+.date-time-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 3000;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.date-time-modal {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  border-radius: 20px 20px 0 0;
+  z-index: 3001;
+  height: 70vh;
+  max-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  animation: slideUp 0.3s ease;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.date-time-modal-tabs {
+  display: flex;
+  border-bottom: 1px solid #e0e0e0;
+  background: #f8f9fa;
+  flex-shrink: 0;
+}
+
+.date-time-tab {
+  flex: 1;
+  padding: 14px 20px;
+  background: transparent;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  color: #999;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-bottom: 2px solid transparent;
+}
+
+.date-time-tab.active {
+  color: #333;
+  background: white;
+  border-bottom: 2px solid #4a90e2;
+}
+
+.date-time-modal-list {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  min-height: 0;
+  padding: 0;
+}
+
+.date-time-modal-list .date-time-option {
+  padding: 14px 20px;
+  font-size: 15px;
+}
+
+.date-time-modal-list .date-label {
+  font-size: 15px;
+}
+
+.date-time-modal-list .time-label {
+  font-size: 15px;
+}
+
+.date-time-modal-actions {
+  display: flex;
+  gap: 12px;
+  padding: 12px 16px;
+  border-top: 1px solid #e0e0e0;
+  background: #f8f9fa;
+  flex-shrink: 0;
+}
+
+.date-time-cancel-btn,
+.date-time-done-btn {
+  flex: 1;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.date-time-cancel-btn {
+  background: white;
+  color: #666;
+  border: 1px solid #e0e0e0;
+}
+
+.date-time-cancel-btn:hover {
+  background: #f5f5f5;
+}
+
+.date-time-done-btn {
+  background: #4a90e2;
+  color: white;
+}
+
+.date-time-done-btn:hover {
+  background: #357abd;
+}
+
+.date-time-list {
+  max-height: 300px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 0;
+}
+
+.date-time-option {
+  width: 100%;
+  padding: 12px 16px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.date-time-option:hover {
+  background: #f8f9fa;
+}
+
+.date-time-option.selected {
+  background: #e8f4fd;
+  border-left: 3px solid #4a90e2;
+}
+
+.date-time-option.today.selected {
+  background: #e8f4fd;
+}
+
+.date-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #666;
+}
+
+.date-time-option.selected .date-label {
+  color: #4a90e2;
+  font-weight: 600;
+}
+
+.date-time-option.today .date-label {
+  color: #333;
+  font-weight: 600;
+}
+
+.time-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #999;
+  font-variant-numeric: tabular-nums;
+}
+
+.date-time-option.selected .time-label {
+  color: #4a90e2;
+  font-weight: 600;
+}
+
+.quick-time-buttons {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid #e0e0e0;
+  background: #f8f9fa;
+  flex-shrink: 0;
+}
+
+.quick-time-btn {
+  flex: 1;
+  padding: 10px 16px;
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.quick-time-btn:hover {
+  background: #f0f7ff;
+  border-color: #4a90e2;
+}
+
+.quick-time-btn.active {
+  background: #4a90e2;
+  color: white;
+  border-color: #4a90e2;
 }
 
 /* React DatePicker Inline Calendar Styling */
