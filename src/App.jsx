@@ -2,12 +2,14 @@ import { useState, useEffect, useRef } from 'react';
 import TransitMap from './components/TransitMap';
 import SearchCard from './components/SearchCard';
 import BottomBar from './components/BottomBar';
+import ProfilePage from './components/ProfilePage';
 import './App.css';
 
 function App() {
   const [hasAlerts] = useState(true); // Set to true to show alert glow
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isBottomBarExpanded, setIsBottomBarExpanded] = useState(false);
+  const [currentPage, setCurrentPage] = useState('home'); // home, trips, saved, profile
   const touchStartY = useRef(0);
   const touchEndY = useRef(0);
   const appRef = useRef(null);
@@ -24,8 +26,19 @@ function App() {
   };
 
   const handleSearchClick = () => {
-    setIsSearchOpen(true);
+    if (currentPage !== 'home') {
+      setCurrentPage('home');
+      setIsSearchOpen(false);
+    } else {
+      setIsSearchOpen(true);
+    }
     setIsBottomBarExpanded(false);
+  };
+
+  const handlePageChange = (page) => {
+    setCurrentPage(page);
+    setIsBottomBarExpanded(false);
+    setIsSearchOpen(false);
   };
 
   useEffect(() => {
@@ -112,6 +125,9 @@ function App() {
           <div className="map-wrapper">
             <TransitMap />
           </div>
+          
+          {currentPage === 'profile' && <ProfilePage />}
+
           <SearchCard 
             onSearch={handleSearch} 
             isOpen={isSearchOpen}
@@ -122,10 +138,11 @@ function App() {
             isExpanded={isBottomBarExpanded}
             onToggle={handleToggleBottomBar}
             onSearchClick={handleSearchClick}
+            onPageChange={handlePageChange}
           />
         </div>
       </div>
-    </div>
+      </div>
   );
 }
 

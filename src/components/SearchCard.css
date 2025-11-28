@@ -1,8 +1,8 @@
 .search-card {
-  position: absolute;
+  position: relative;
   top: 0;
   left: 0;
-  right: 0;
+  right: 20;
   bottom: 0;
   background: white;
   z-index: 2000;
@@ -14,6 +14,7 @@
   transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: none;
   overflow: hidden;
+  width: 100%;
 }
 
 .search-card.open {
@@ -146,23 +147,32 @@
   box-sizing: border-box;
 }
 
-.selected-date-display {
-  margin-top: 8px;
-  margin-bottom: 8px;
-}
 
 .selected-date-time-display {
-  font-size: 14px;
+  font-size: 16px;
   color: #4a90e2;
   font-weight: 600;
-  padding: 10px 14px;
+  padding: 12px 14px;
   background: white;
-  border-radius: 10px;
+  border-radius: 12px;
   border: 2px solid #4a90e2;
-  display: inline-block;
+  display: block;
   width: 100%;
   text-align: center;
   box-sizing: border-box;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.selected-date-time-display:hover {
+  background: #f0f7ff;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(74, 144, 226, 0.2);
+}
+
+.selected-date-time-display:active {
+  transform: translateY(0);
+  background: #e8f4fd;
 }
 
 /* Date/Time Modal Popup */
@@ -195,7 +205,6 @@
   border-radius: 20px 20px 0 0;
   z-index: 3001;
   height: 70vh;
-  max-height: 70vh;
   display: flex;
   flex-direction: column;
   animation: slideUp 0.3s ease;
@@ -241,7 +250,6 @@
 .date-time-modal-list {
   flex: 1;
   overflow-y: auto;
-  overflow-x: hidden;
   -webkit-overflow-scrolling: touch;
   min-height: 0;
   padding: 0;
@@ -625,21 +633,6 @@
   }
 }
 
-.toggle-date-btn {
-  background: transparent;
-  border: none;
-  color: #4a90e2;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  padding: 8px;
-  text-align: left;
-  transition: color 0.2s ease;
-}
-
-.toggle-date-btn:hover {
-  color: #357abd;
-}
 
 .search-button {
   width: calc(100% - 40px);

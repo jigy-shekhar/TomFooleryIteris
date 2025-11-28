@@ -126,8 +126,12 @@ function SearchCard({ onSearch, isOpen, onClose }) {
             onChange={(e) => setTo(e.target.value)}
           />
         </div>
-        <div className="selected-date-display">
-          <div className="selected-date-time-display">
+        <div className="search-field">
+          <label>Select Date & Time</label>
+          <button 
+            className="selected-date-time-display"
+            onClick={() => setShowDateTimeModal(true)}
+          >
             {selectedDate.toLocaleDateString('en-US', { 
               month: 'short', 
               day: 'numeric', 
@@ -137,18 +141,9 @@ function SearchCard({ onSearch, isOpen, onClose }) {
               minute: '2-digit',
               hour12: true 
             })}
-          </div>
+          </button>
         </div>
-        <button
-          className="toggle-date-btn"
-          onClick={() => setShowDateTimeModal(true)}
-        >
-          Set Date & Time
-        </button>
       </div>
-      <button className="search-button" onClick={handleSearch}>
-        Search
-      </button>
       
       {/* Date/Time Modal Popup */}
       {showDateTimeModal && (
@@ -212,7 +207,6 @@ function SearchCard({ onSearch, isOpen, onClose }) {
           </div>
         </>
       )}
-      </div>
       <button className="search-button" onClick={handleSearch}>
         Search
       </button>
